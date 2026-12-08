@@ -1,0 +1,11 @@
+Couple photos (couple.jpg, aisle.jpg, photo1-5.jpg)
+  DEMO pictures of other people. Replace them with your own before sending.
+  Photos by Sabesh Photography LTD on Unsplash (https://unsplash.com/@sabesh)
+  Licence: https://unsplash.com/license
+
+Paintings (public domain, via Wikimedia Commons)
+  fountain.webp                      : The Generalife Gardens, Granada (Santiago Rusiñol)
+  estate.webp                        : Santiago Rusiñol, Terraced Garden in Mallorca (1911)
+  Colours adjusted and details painted over.
+
+All other artwork (blossom, frame, ribbon, bow, sky, clouds, villa, sea) was generated for this template.

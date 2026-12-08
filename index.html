@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F3EF">
+  <title>Diana &amp; Richard — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Gilda+Display&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="torn" x="-8%" y="-5%" width="116%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="4" seed="8" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <!-- ENVELOPE + RIBBON -->
+  <div id="gate">
+    <div class="panel p-left"><div class="env-art"></div></div>
+    <div class="panel p-right"><div class="env-art"></div></div>
+    <div class="panel p-bottom"><div class="env-art"></div></div>
+    <div class="flap-wrap">
+      <div class="flap">
+        <img class="flap-branch" src="assets/branch.webp" alt="">
+        <svg class="birds" viewBox="0 0 60 50" aria-hidden="true"><path d="M4 14q8-7 13 1q5-9 14-4M30 34q6-5 10 1q4-7 11-3"/></svg>
+      </div>
+    </div>
+    <div class="ribbon" aria-hidden="true"></div>
+    <button id="untie" type="button" aria-label="Open the invitation">
+      <img src="assets/bow.webp" alt="">
+      <span data-t="tapOpen"></span>
+    </button>
+  </div>
+
+  <!-- FLOATING CONTROLS -->
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" class="on">EN</button>
+    <button type="button" data-lang="de">DE</button>
+  </div>
+  <button id="sound" class="round" type="button" aria-label="Music" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="M11 5 6.5 9H3v6h3.500L11 19z"/><path class="w" d="M15 9a4.500 4.500 0 0 1 0 6M17.800 6.500a8.500 8.500 0 0 1 0 11"/><path class="x" d="m15.500 9.500 5 5m0-5-5 5"/></svg>
+  </button>
+
+  <main>
+
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="hero-sea" aria-hidden="true"></div>
+      <img class="hero-villa" src="assets/villa.webp" alt="">
+      <img class="hero-branch" src="assets/branch.webp" alt="">
+      <img class="hero-branch right" src="assets/branch.webp" alt="">
+      <svg class="birds hero-birds" viewBox="0 0 60 50" aria-hidden="true"><path d="M4 14q8-7 13 1q5-9 14-4M30 34q6-5 10 1q4-7 11-3"/></svg>
+
+      <div class="card">
+        <div class="card-paper" aria-hidden="true"></div>
+        <div class="card-text">
+          <h1><span id="bride"></span><i>&amp;</i><span id="groom"></span></h1>
+          <p class="caps invite" data-t="invite"></p>
+          <div class="date">
+            <img class="sprig" src="assets/sprig.webp" alt="">
+            <div>
+              <p class="caps" data-t="month"></p>
+              <p class="date-day" id="day-num"></p>
+              <p class="caps" data-t="weekday"></p>
+              <p class="caps" id="year"></p>
+            </div>
+            <img class="sprig flip" src="assets/sprig.webp" alt="">
+          </div>
+          <p class="caps held" data-t="heldAt"></p>
+          <p class="place" id="location"></p>
+        </div>
+      </div>
+
+      <a class="round down" href="#countdown" aria-label="Scroll down">
+        <svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg>
+      </a>
+    </section>
+
+    <!-- 2. COUNTDOWN -->
+    <section class="countdown paper" id="countdown">
+      <div class="col reveal">
+        <h2 data-t="countdown"></h2>
+        <p class="until" data-t="until"></p>
+        <div class="gingham">
+          <div class="units">
+            <p class="u big"><b id="cd-d">0</b><span data-t="days"></span></p>
+            <p class="u"><b id="cd-h">0</b><span data-t="hours"></span></p>
+            <p class="u"><b id="cd-m">0</b><span data-t="minutes"></span></p>
+            <p class="u"><b id="cd-s">0</b><span data-t="seconds"></span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR STORY + FOUNTAIN -->
+    <section class="story paper">
+      <div class="cloud-head reveal">
+        <img src="assets/clouds.webp" alt="">
+        <h2 data-t="storyTitle"></h2>
+      </div>
+      <div class="col">
+        <div id="story"></div>
+        <p class="hand reveal" id="signature"></p>
+      </div>
+      <div class="bleed to-green">
+        <img src="assets/fountain.webp" width="1100" height="1203" alt="Painting of a cypress garden with a fountain">
+      </div>
+    </section>
+
+    <!-- 4. THE CELEBRATION -->
+    <section class="celebration">
+      <div class="col reveal">
+        <h2 data-t="celebration"></h2>
+        <p class="caps sub" data-t="ceremony"></p>
+        <div class="filigree">
+          <svg id="filigree" viewBox="0 0 320 440" aria-hidden="true"></svg>
+          <div class="filigree-text">
+            <h3 id="venue"></h3>
+            <p class="caps" id="locality"></p>
+            <p class="desc" data-t="celebrationText"></p>
+            <p class="when" data-t="celebrationDate"></p>
+            <p class="time" id="cer-time"></p>
+            <a class="box-btn" id="map" target="_blank" rel="noopener" data-t="map"></a>
+            <a class="link-btn" id="ics" download="wedding.ics" data-t="calendar"></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="bleed from-green">
+      <img src="assets/estate.webp" width="1200" height="864" alt="Painting of a terraced garden estate in Mallorca" loading="lazy">
+    </div>
+
+    <!-- 5. THE DAY -->
+    <section class="day paper">
+      <div class="col">
+        <h2 data-t="dayTitle"></h2>
+        <p class="caps program" data-t="program"></p>
+        <p class="day-sub" data-t="daySub"></p>
+        <div class="strip reveal" id="strip"></div>
+        <ol class="timeline" id="timeline"></ol>
+        <svg class="tile reveal" id="tile" viewBox="0 0 300 92" aria-hidden="true"></svg>
+      </div>
+    </section>
+
+    <!-- 6. THE COUPLE -->
+    <section class="couple paper">
+      <div class="col wide">
+        <h2 data-t="coupleTitle"></h2>
+        <p class="day-sub" data-t="coupleSub"></p>
+        <figure class="portrait reveal"><img id="couple-photo" alt="The couple"></figure>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- 7. RSVP -->
+    <section class="rsvp paper">
+      <div class="col reveal">
+        <h2 data-t="rsvpTitle"></h2>
+        <p class="day-sub" data-t="rsvpSub"></p>
+        <form id="form" novalidate>
+          <input id="f-name" data-ph="name" autocomplete="name" required>
+          <div class="choice">
+            <label><input type="radio" name="attend" value="yes" checked><span data-t="accept"></span></label>
+            <label><input type="radio" name="attend" value="no"><span data-t="decline"></span></label>
+          </div>
+          <label class="guests"><span data-t="guests"></span>
+            <select id="f-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+          </label>
+          <input id="f-note" data-ph="note">
+          <button type="submit" class="box-btn dark" data-t="send"></button>
+        </form>
+        <div id="done" hidden>
+          <p class="hand" id="done-name"></p>
+          <p data-t="saved"></p>
+          <button type="button" class="link-btn" id="change" data-t="change"></button>
+        </div>
+      </div>
+      <footer>
+        <p class="hand" id="footer-names"></p>
+        <button type="button" class="link-btn" id="replay" data-t="replay"></button>
+      </footer>
+    </section>
+  </main>
+
+  <audio id="music" src="assets/music.mp3" loop preload="none"></audio>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
